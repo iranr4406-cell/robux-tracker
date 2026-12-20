@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090615">
+<title>Robux Tracker</title>
+<style>
+:root{--bg:#080611;--panel:#131027;--line:#33265b;--purple:#a63cff;--blue:#287cff;--muted:#aaa5c2;--green:#55f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#25104c 0,transparent 38%),var(--bg);color:#fff;font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{height:76px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #332052;background:#0b0818cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
+.brand{font-size:19px;font-weight:900;letter-spacing:1.5px;color:#d4a4ff;text-shadow:0 0 18px #a63cff}.brand span{color:#fff}
+.pill{font-size:12px;color:var(--green);border:1px solid #276b56;border-radius:99px;padding:7px 11px;background:#10271f}
+main{max-width:1120px;margin:auto;padding:36px 22px 60px}.eyebrow{color:#c48cff;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);margin:0}
+.hero{position:relative;overflow:hidden;margin-top:28px;padding:32px;border:1px solid #8a3dff;border-radius:22px;background:linear-gradient(115deg,#27104c 0%,#111942 55%,#170b32 100%);box-shadow:0 0 35px #7427c833}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-100px;top:-150px;border-radius:50%;background:#277aff33;filter:blur(30px)}
+.hero-label{color:#d7baff;font-size:12px;font-weight:900;letter-spacing:3px}.big{font-size:clamp(48px,10vw,82px);font-weight:950;letter-spacing:-3px;line-height:1.15;margin:12px 0;text-shadow:0 0 28px #a63cff99}.hint{color:#d3c5ed;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:17px}.metric,.panel{background:linear-gradient(145deg,#17122d,#100d20);border:1px solid var(--line);border-radius:16px;padding:20px}.metric .label{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:800}.metric strong{display:block;font-size:clamp(23px,4vw,32px);margin-top:8px}.violet{color:#c38bff}.blue{color:#68b5ff}.green{color:var(--green)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:17px}.panel h2{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+button,.filebtn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,#962eff,#265fff);color:white;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px}button:hover,.filebtn:hover{filter:brightness(1.15)}button.secondary{background:#28203f;border:1px solid #514078}button.danger{background:#4b1b34;border:1px solid #793052}
+input[type=number]{width:100%;max-width:260px;padding:11px 12px;border:1px solid #57417b;border-radius:9px;background:#090716;color:#fff;margin:5px 0 13px;font:inherit}
+label{display:block;color:#ddd4ee;font-size:13px;margin-top:12px}input[type=file]{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#message{font-size:12px;color:var(--green);margin-top:12px;min-height:18px}
+table{width:100%;border-collapse:collapse;margin-top:14px;text-align:left;font-size:13px}th,td{padding:11px 7px;border-bottom:1px solid #302747}th{font-size:10px;letter-spacing:1px;color:#c99aff}td:last-child{text-align:right}.empty{text-align:center;padding:24px;color:var(--muted)}
+.barwrap{height:9px;background:#28213b;border-radius:20px;overflow:hidden;margin:13px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:20px;transition:width .4s}
+.small{font-size:11px;color:var(--muted);line-height:1.6}.footer{text-align:center;padding:25px;color:#77718f;font-size:11px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}main{padding:27px 15px}.hero{padding:25px 19px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ ROBUX <span>TRACKER</span></div><div class="pill">● LOCAL DASHBOARD</div></header>
+<main>
+<div class="eyebrow">Your earnings at a glance</div><h1>Robux Dashboard</h1><p class="sub">Track pending earnings, available Robux, and transaction history.</p>
+<section class="hero"><div class="hero-label">PENDING ROBUX</div><div class="big" id="pending">R$ 0</div><div class="hint" id="pendingHint">Enter a verified balance or import transaction data.</div></section>
+<section class="grid">
+<div class="metric"><div class="label">AVAILABLE ROBUX</div><strong class="blue" id="available">R$ 0</strong></div>
+<div class="metric"><div class="label">TOTAL EARNED</div><strong class="violet" id="earned">R$ 0</strong></div>
+<div class="metric"><div class="label">TRANSACTIONS</div><strong class="green" id="count">0</strong></div>
+</section>
+<section class="layout">
+<div class="panel"><h2>📈 Earnings overview</h2><p class="muted">Your tracked pending and available balance.</p><div class="barwrap"><div class="bar" id="bar"></div></div><div class="small" id="ratio">No balance entered yet.</div>
+<div class="actions"><label class="filebtn" for="csv">↥ Import Roblox CSV</label><input id="csv" type="file" accept=".csv,text/csv"><button class="secondary" id="export">↓ Export backup</button></div><div id="message" role="status">Ready. Your balances are stored in this browser.</div></div>
+<div class="panel"><h2>✏️ Set verified balances</h2><p class="muted">Use values shown in your Roblox Creator Dashboard. Manual entries are labelled as unverified by this app.</p>
+<label for="pInput">Pending Robux</label><input id="pInput" type="number" min="0" step="1" placeholder="e.g. 250">
+<label for="aInput">Available Robux</label><input id="aInput" type="number" min="0" step="1" placeholder="e.g. 100">
+<div class="actions"><button id="save">Save balances</button><button class="secondary" id="refresh">↻ Refresh</button></div></div>
+</section>
+<section class="panel" style="margin-top:17px"><h2>🧾 Recent transactions</h2><p class="muted">Transactions detected in your latest imported CSV.</p><div id="transactions"><div class="empty">No transactions imported yet.</div></div></section>
+<section class="panel" style="margin-top:17px"><h2>🔒 Privacy & accuracy</h2><p class="small">This is an independent fan-made tracker. GitHub Pages cannot access your private Roblox pending balance. Roblox does not offer this site a documented public API for that balance. CSV import and browser refresh do not create a live Roblox connection. Data stays in this browser's local storage; it is not uploaded to GitHub. Never enter your Roblox password, session cookie, or authentication token here. Clearing browser data can erase saved values.</p><div class="actions"><button class="danger" id="reset">Reset dashboard</button></div></section>
+</main><div class="footer">ROBUX TRACKER • FAN-MADE • NOT AFFILIATED WITH ROBLOX</div>
+<script>
+const KEY="robux-tracker-v2";
+const empty={pending:0,available:0,earned:0,transactions:[]};
+let state=read();
+function read(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&typeof x==="object"?{pending:valid(x.pending),available:valid(x.available),earned:valid(x.earned),transactions:Array.isArray(x.transactions)?x.transactions.slice(0,100):[]}:structuredClone(empty)}catch(e){return {pending:0,available:0,earned:0,transactions:[]}}}
+function valid(n){n=Number(n);return Number.isFinite(n)&&n>=0?Math.round(n):0}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){say("Browser storage is unavailable; export a backup.")}}
+function fmt(n){return "R$ "+valid(n).toLocaleString()}
+function say(t){document.getElementById("message").textContent=t}
+function render(){
+ document.getElementById("pending").textContent=fmt(state.pending);
+ document.getElementById("available").textContent=fmt(state.available);
+ document.getElementById("earned").textContent=fmt(state.earned);
+ document.getElementById("count").textContent=state.transactions.length.toLocaleString();
+ document.getElementById("pendingHint").textContent=state.pending?"Tracked pending balance • last saved in this browser":"Enter a verified balance or import transaction data.";
+ const total=state.pending+state.available;
+ document.getElementById("bar").style.width=(total?Math.min(100,state.available/total*100):0)+"%";
+ document.getElementById("ratio").textContent=total?fmt(state.available)+" available out of "+fmt(total)+" pending + available":"No balance entered yet.";
+ const box=document.getElementById("transactions");box.replaceChildren();
+ if(!state.transactions.length){const d=document.createElement("div");d.className="empty";d.textContent="No transactions imported yet.";box.append(d);return}
+ const table=document.createElement("table"),thead=document.createElement("thead"),trh=document.createElement("tr");
+ ["TYPE","DATE","AMOUNT"].forEach(s=>{const th=document.createElement("th");th.textContent=s;trh.append(th)});thead.append(trh);table.append(thead);
+ const tbody=document.createElement("tbody");
+ state.transactions.slice(0,30).forEach(t=>{const tr=document.createElement("tr");[t.type||"Transaction",t.date||"—",fmt(t.amount)].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===2)td.className=Number(t.amount)>=0?"green":"";tr.append(td)});tbody.append(tr)});table.append(tbody);box.append(table)
+}
+function parseCSV(s){const out=[];let row=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){row.push(v);v=""}else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&n==="\n")i++;row.push(v);if(row.some(x=>x.trim()))out.push(row);row=[];v=""}else v+=c}row.push(v);if(row.some(x=>x.trim()))out.push(row);return out}
+function num(v){let s=String(v??"").trim();if(!s)return null;let neg=/^\(.*\)$/.test(s);s=s.replace(/[(),$\s]/g,"").replace(/,/g,"");if(!/^-?\d+(\.\d+)?$/.test(s))return null;let n=Number(s);return Number.isFinite(n)?(neg?-Math.abs(n):n):null}
+function importCSV(s){
+ const rows=parseCSV(s);if(rows.length<2){say("CSV has no transaction rows.");return}
+ const h=rows[0].map(x=>x.trim().toLowerCase().replace(/^\uFEFF/,""));
+ const find=a=>h.findIndex(x=>a.includes(x));
+ const ai=find(["amount","robux","net amount"]),pi=find(["pending","pending robux","pending amount"]),si=find(["status","state"]),di=find(["date","created","time"]),ti=find(["type","description","item","product"]);
+ if(ai<0&&pi<0){say("Could not find an Amount or Robux column. Check the CSV format.");return}
+ let earned=0,pending=0,hasPending=false,tx=[];
+ for(let i=1;i<rows.length;i++){let r=rows[i],a=ai<0?null:num(r[ai]),p=pi<0?null:num(r[pi]),status=si<0?"":String(r[si]||"").toLowerCase();if(a!==null&&a>0)earned+=a;if(p!==null){pending+=p;hasPending=true}else if(a!==null&&/pending|hold|processing/.test(status)){pending+=Math.max(0,a);hasPending=true}if(a!==null||p!==null)tx.push({type:String(ti<0?"Roblox transaction":r[ti]||"Roblox transaction").slice(0,90),date:String(di<0?"":r[di]||"").slice(0,40),amount:a??p})}
+ if(!tx.length){say("No readable amounts found in this CSV.");return}
+ state.earned=Math.round(earned);state.transactions=tx.slice(-100).reverse();if(hasPending){state.pending=Math.round(pending);say("Imported. Pending amount was found in the CSV.")}else say("Imported transaction history and earnings. No pending column was found; set pending balance manually.");persist();render()
+}
+document.getElementById("csv").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){say("CSV must be under 5 MB.");e.target.value="";return}const r=new FileReader();r.onload=()=>{try{importCSV(String(r.result))}catch(err){say("Could not read this CSV.")}e.target.value=""};r.onerror=()=>say("File read failed.");r.readAsText(f)});
+document.getElementById("save").onclick=()=>{const p=document.getElementById("pInput").value,a=document.getElementById("aInput").value;if(p===""&&a===""){say("Enter at least one balance.");return}for(const v of [p,a])if(v!==""&&(!Number.isSafeInteger(Number(v))||Number(v)<0)){say("Use non-negative whole numbers.");return}if(p!=="")state.pending=Number(p);if(a!=="")state.available=Number(a);persist();render();say("Balances saved in this browser.")};
+document.getElementById("refresh").onclick=()=>{render();say("Dashboard refreshed. No live Roblox connection is available.")};
+document.getElementById("export").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="robux-tracker-backup.json";a.click();URL.revokeObjectURL(url);say("Backup downloaded.")};
+document.getElementById("reset").onclick=()=>{if(!confirm("Delete all saved balances and transactions from this browser?"))return;state={pending:0,available:0,earned:0,transactions:[]};persist();render();say("Dashboard reset.")};
+render();setInterval(render,30000);
+</script>
+</body></html>
